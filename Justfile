@@ -1,7 +1,7 @@
 alias d := dev
 alias dd := docker-dev
 alias m := migrate-add
-
+alias dl := docker-logs 
 
 
 @migrate-add target:
@@ -12,10 +12,10 @@ dev:
 
 
 docker-dev:
-    docker compose up -d
+    docker compose up 
 
-docker-log:
-    docker logs -f --tail='30' app
+docker-logs:
+    docker logs -f --tail='30' "pie"
 
 
 @generate-entities url:

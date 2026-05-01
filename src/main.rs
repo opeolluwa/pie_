@@ -1,9 +1,10 @@
 use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 
-use axum::{Router, routing::get};
 use dotenv::dotenv;
-use pie_lib::{config::database::AppDatabase, errors::app_error::AppError, utils::extract_env};
-use sea_orm::sqlx::database;
+use pie_lib::{
+    config::database::AppDatabase, errors::app_error::AppError, router::load_routes,
+    utils::extract_env,
+};
 
 #[tokio::main]
 async fn main() -> Result<(), AppError> {
@@ -15,7 +16,7 @@ async fn main() -> Result<(), AppError> {
 
     let database = AppDatabase::new().await?;
 
-    let app = Router::<()>::new().route("/", get(|| async { "Hello, World!" }));
+    let app = load_routes(&database);
 
     let port = extract_env::<u16>("PORT")?;
     let ip_address = SocketAddr::V4(SocketAddrV4::new(Ipv4Addr::UNSPECIFIED, port));
