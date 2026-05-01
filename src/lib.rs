@@ -5,4 +5,4 @@ pub mod handlers;
 pub mod repositories;
 pub mod router;
 pub mod services;
-mod utils;
+pub mod utils;

@@ -6,17 +6,20 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-
 #[derive(Debug, Serialize, Deserialize, thiserror::Error)]
 pub enum AppError {
     #[error("Environment read error: {0}")]
     EnvReadError(String),
+    #[error("Failed to start the server due to: {0}")]
+    StartupError(String),
 }
 
 impl AppError {
     pub fn status_code(&self) -> StatusCode {
         match self {
-            AppError::EnvReadError(_) => StatusCode::INTERNAL_SERVER_ERROR,
+            AppError::EnvReadError(_) | AppError::StartupError(_) => {
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
         }
     }
 }
