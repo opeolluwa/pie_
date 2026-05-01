@@ -3,7 +3,7 @@ services:
     container_name: pie
     build:
       context: .
-      dockerfile: docker/dev/Dockerfile.app
+      dockerfile: docker/dev/Dockerfile.dev
       args:
         - CARGO_TARGET_DIR=/cargo-target
     ports:
