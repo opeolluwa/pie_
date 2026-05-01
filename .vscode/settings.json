@@ -1,5 +1,6 @@
 {
     "cSpell.words": [
-        "justfile"
+        "justfile",
+        "rustls"
     ]
 }

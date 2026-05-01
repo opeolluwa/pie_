@@ -3,7 +3,7 @@ services:
     container_name: pie
     build:
       context: .
-      dockerfile: docker/dev/Dockerfile.dev
+      dockerfile: docker/Dockerfile.dev
       args:
         - CARGO_TARGET_DIR=/cargo-target
     ports:
@@ -14,8 +14,6 @@ services:
       - ".env"
     depends_on:
       postgres:
-        condition: service_healthy
-      redis:
         condition: service_healthy
     networks:
       - internal
@@ -79,6 +77,7 @@ volumes:
   cargo-target:
   postgres-data:
   pgadmin-data:
+  rust-cache: 
 
 networks:
   internal:

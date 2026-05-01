@@ -2,7 +2,8 @@ use std::net::{Ipv4Addr, SocketAddr, SocketAddrV4};
 
 use axum::{Router, routing::get};
 use dotenv::dotenv;
-use pie_lib::{errors::app_error::AppError, utils::extract_env};
+use pie_lib::{config::database::AppDatabase, errors::app_error::AppError, utils::extract_env};
+use sea_orm::sqlx::database;
 
 #[tokio::main]
 async fn main() -> Result<(), AppError> {
@@ -11,6 +12,8 @@ async fn main() -> Result<(), AppError> {
     tracing_subscriber::fmt()
         .with_max_level(tracing::Level::DEBUG)
         .init();
+
+    let database = AppDatabase::new().await?;
 
     let app = Router::<()>::new().route("/", get(|| async { "Hello, World!" }));
 
